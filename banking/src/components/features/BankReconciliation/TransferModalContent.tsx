@@ -487,7 +487,7 @@ const RecommendedTransferAccount = ({ transaction, onAccountChange }: { transact
                         <div className='flex flex-col gap-1.5'>
                             <div className='flex items-center gap-1'>
                                 <Calendar size='16px' />
-                                <span className='text-sm'>{formatDate(data.message.date, 'Do MMM YYYY')}</span>
+                                <span className='text-sm'>{formatDate(data.message.date, 'DD/MM/YYYY')}</span>
                             </div>
                             <span className='text-p-sm line-clamp-1' title={data.message.description}>{data.message.description}</span>
                         </div>

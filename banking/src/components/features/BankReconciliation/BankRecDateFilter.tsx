@@ -74,7 +74,7 @@ const BankRecDateFilter = () => {
         const fiscalYearOptions: DateOption[] = []
 
         // Static literals so the translation extractor can find them.
-        const quarterLabels = [_("Q1"), _("Q2"), _("Q3"), _("Q4")]
+        const quarterLabels = [_('Quý 1'), _('Quý 2'), _('Quý 3'), _('Quý 4')]
 
         for (let yearsAgo = 0; yearsAgo <= PREVIOUS_FISCAL_YEARS; yearsAgo++) {
             const start = currentStart.subtract(yearsAgo, 'year')
@@ -99,7 +99,7 @@ const BankRecDateFilter = () => {
                     translatedLabel: `${quarterLabels[quarter]}: ${yearLabel}`,
                     fromDate: quarterStart.format(DATE_FORMAT),
                     toDate: quarterEnd.format(DATE_FORMAT),
-                    format: 'MMM YYYY',
+                    format: 'MM/YYYY',
                     keywords: ['quarter', `q${quarter + 1}`, yearLabel],
                     // Only the current fiscal year's quarters clutter the default list;
                     // older ones stay searchable.
@@ -108,18 +108,18 @@ const BankRecDateFilter = () => {
             }
 
             const label = yearsAgo === 0
-                ? 'This Fiscal Year'
+                ? 'Năm tài chính này'
                 : yearsAgo === 1
-                    ? 'Last Fiscal Year'
-                    : `FY ${yearLabel}`
+                    ? 'Năm tài chính trước'
+                    : `Năm TC ${yearLabel}`
 
             fiscalYearOptions.push({
                 key: `fiscal-year-${yearLabel}`,
                 label,
-                translatedLabel: yearsAgo <= 1 ? _(label) : `${_("FY")} ${yearLabel}`,
+                translatedLabel: yearsAgo <= 1 ? _(label) : `Năm TC ${yearLabel}`,
                 fromDate: start.format(DATE_FORMAT),
                 toDate: end.format(DATE_FORMAT),
-                format: 'MMM YYYY',
+                format: 'MM/YYYY',
                 keywords: ['fiscal year', yearLabel],
                 isDefault: yearsAgo <= 1,
             })
@@ -236,8 +236,8 @@ const BankRecDateFilter = () => {
                                     <span className='max-w-[45%] truncate'>{value}</span>
                                     <span className='text-xs text-ink-gray-5 flex items-center gap-1 text-end whitespace-nowrap'>
                                         {parsedOption.fromDate === parsedOption.toDate
-                                            ? formatDate(parsedOption.fromDate, 'Do MMM YYYY')
-                                            : <>{formatDate(parsedOption.fromDate, 'Do MMM YY')} {RangeArrow} {formatDate(parsedOption.toDate, 'Do MMM YY')}</>}
+                                            ? formatDate(parsedOption.fromDate, 'DD/MM/YYYY')
+                                            : <>{formatDate(parsedOption.fromDate, 'DD/MM/YY')} {RangeArrow} {formatDate(parsedOption.toDate, 'DD/MM/YY')}</>}
                                     </span>
                                 </CommandItem>
                             </CommandGroup>

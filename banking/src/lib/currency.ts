@@ -1,4 +1,5 @@
 export const getCurrencySymbol = (currency: string) => {
+    if (currency === "VND") return "₫";
     // @ts-expect-error - Boot is available
     if (frappe.boot) {
         // @ts-expect-error - Boot is available

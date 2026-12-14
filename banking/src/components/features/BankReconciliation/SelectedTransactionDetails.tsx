@@ -44,7 +44,7 @@ const SelectedTransactionDetails = ({ transaction, showAccount = false, account 
                             </div>
                             <div className='flex items-center gap-1'>
                                 <Calendar size='16px' />
-                                <span className='text-sm'>{formatDate(transaction.date, 'Do MMM YYYY')}</span>
+                                <span className='text-sm'>{formatDate(transaction.date, 'DD/MM/YYYY')}</span>
                             </div>
                         </div>
                         <div className='flex flex-col gap-1'>

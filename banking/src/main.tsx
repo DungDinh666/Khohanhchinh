@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import './lib/namespace'
 import { DirectionProvider } from './components/ui/direction.tsx'
+import { applyVietnameseFormatting } from './lib/vietnamese-format'
 
 
 if (import.meta.env.DEV) {
@@ -15,6 +16,7 @@ if (import.meta.env.DEV) {
     frappe.boot = JSON.parse(values.message.boot);
     //@ts-expect-error - frappe will be available
     frappe._messages = frappe.boot["__messages"];
+    applyVietnameseFormatting();
 
     // Set document direction to rtl
     document.dir = values.message.layout_direction;
@@ -30,6 +32,7 @@ if (import.meta.env.DEV) {
 
   })
 } else {
+  applyVietnameseFormatting();
   //@ts-expect-error - frappe will be available
   frappe.model.sync(frappe.boot.docs);
   createRoot(document.getElementById('root') as HTMLElement).render(

@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import 'dayjs/locale/vi';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
@@ -7,6 +8,7 @@ import quarterOfYear from 'dayjs/plugin/quarterOfYear'
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import _ from '@/lib/translate';
 
+dayjs.locale('vi');
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(advancedFormat);
@@ -57,8 +59,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: daysJSObject.startOf('week').format(format),
             toDate: daysJSObject.endOf('week').format(format),
-            format: "Do MMM 'YY",
-            translatedLabel: _('This Week')
+            format: "DD/MM/YY",
+            translatedLabel: _('Tuần này')
         }
     }
 
@@ -66,8 +68,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: daysJSObject.startOf('month').format(format),
             toDate: daysJSObject.endOf('month').format(format),
-            format: "Do MMM 'YY",
-            translatedLabel: _('This Month')
+            format: "DD/MM/YY",
+            translatedLabel: _('Tháng này')
         }
     }
 
@@ -75,8 +77,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: daysJSObject.startOf('quarter').format(format),
             toDate: daysJSObject.endOf('quarter').format(format),
-            format: 'MMM YYYY',
-            translatedLabel: _('This Quarter')
+            format: 'MM/YYYY',
+            translatedLabel: _('Quý này')
         }
     }
 
@@ -84,8 +86,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: daysJSObject.startOf('year').format(format),
             toDate: daysJSObject.endOf('year').format(format),
-            format: 'MMM YYYY',
-            translatedLabel: _('This Year')
+            format: 'MM/YYYY',
+            translatedLabel: _('Năm nay')
         }
     }
 
@@ -94,8 +96,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: lastWeek.startOf('week').format(format),
             toDate: lastWeek.endOf('week').format(format),
-            format: "Do MMM 'YY",
-            translatedLabel: _('Last Week')
+            format: "DD/MM/YY",
+            translatedLabel: _('Tuần trước')
         }
     }
 
@@ -104,8 +106,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: lastMonth.startOf('month').format(format),
             toDate: lastMonth.endOf('month').format(format),
-            format: "Do MMM 'YY",
-            translatedLabel: _('Last Month')
+            format: "DD/MM/YY",
+            translatedLabel: _('Tháng trước')
         }
     }
 
@@ -114,8 +116,8 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: lastQuarter.startOf('quarter').format(format),
             toDate: lastQuarter.endOf('quarter').format(format),
-            format: 'MMM YYYY',
-            translatedLabel: _('Last Quarter')
+            format: 'MM/YYYY',
+            translatedLabel: _('Quý trước')
         }
     }
 
@@ -124,16 +126,16 @@ export const getDatesForTimePeriod = (
         return {
             fromDate: lastYear.startOf('year').format(format),
             toDate: lastYear.endOf('year').format(format),
-            format: 'MMM YYYY',
-            translatedLabel: _('Last Year')
+            format: 'MM/YYYY',
+            translatedLabel: _('Năm ngoái')
         }
     }
 
     return {
         fromDate: '',
         toDate: '',
-        format: 'Do MMM YY',
-        translatedLabel: _('Date Range')
+        format: 'DD/MM/YY',
+        translatedLabel: _('Khoảng thời gian')
     }
 }
 

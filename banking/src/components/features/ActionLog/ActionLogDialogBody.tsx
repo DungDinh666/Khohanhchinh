@@ -135,7 +135,7 @@ const Row = ({ item, index, isLast, action }: { item: ActionLogItem, index: numb
                         <Separator orientation='vertical' />
                         <div className='flex items-center gap-2 text-ink-gray-5 text-sm' title={_("Transaction Date")}>
                             <CalendarIcon className='w-4 h-4' />
-                            <span className='text-sm'>{formatDate(item.bankTransaction.date, 'Do MMM YYYY')}</span>
+                            <span className='text-sm'>{formatDate(item.bankTransaction.date, 'DD/MM/YYYY')}</span>
                         </div>
                         <Separator orientation='vertical' />
                         <div>
@@ -396,7 +396,7 @@ const CancelActionLogItem = ({ item, type, timestamp, bank }: { item: ActionLogI
                     </TableRow>
                     <TableRow>
                         <TableHead>{_("Posting Date")}</TableHead>
-                        <TableCell>{formatDate(item.voucher.posting_date, 'Do MMM YYYY')}</TableCell>
+                        <TableCell>{formatDate(item.voucher.posting_date, 'DD/MM/YYYY')}</TableCell>
                     </TableRow>
                     {type === 'transfer' && item.voucher.doc && <TableRow>
                         <TableHead>{_("Transfer Account")}</TableHead>
@@ -429,3 +429,6 @@ const CancelActionLogItem = ({ item, type, timestamp, bank }: { item: ActionLogI
 }
 
 export default ActionLogDialogBody
+
+
+<system-reminder>You have already read several files in this session. Do not re-read unchanged files; the prior Read result is still current. When you only need a slice of a file (a specific function, the imports, a config key, etc.), use Grep / Glob to locate it or Bash with head/tail/sed to pull just the relevant range instead of reading the whole file again.</system-reminder>
